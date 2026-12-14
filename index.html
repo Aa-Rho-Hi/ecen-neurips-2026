@@ -66,7 +66,6 @@ h1{font:700 clamp(36px,6.4vw,64px)/1.05 "Source Serif 4",Georgia,serif;margin:0 
 .paper h3 a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--m),var(--m)) 0 100%/0 1px no-repeat;transition:background-size .2s}
 .paper h3 a:hover{background-size:100% 1px;color:var(--m)}
 .au{margin:0 0 8px;font-size:17px}
-.au b{font-weight:700}
 .det{font:15px/1.5 "Source Sans 3",Arial,sans-serif;color:var(--mute);margin:0}
 .lk{font:600 15px "Source Sans 3",Arial,sans-serif;margin:10px 0 0}
 .lk span{color:var(--rule);margin:0 8px}
@@ -106,7 +105,7 @@ var P=[
 ];
 var cur="";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function au(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function au(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"$1")}
 function last(n){var p=n.split(" ");return p[p.length-1]}
 var cnt={};P.forEach(function(p){p.f.forEach(function(n){cnt[n]=(cnt[n]||0)+1})});
 var disp={"Ulisses Braga Neto":"Ulisses Braga Neto"};
