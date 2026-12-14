@@ -105,7 +105,7 @@ var P=[
 var cur="";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function au(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"$1")}
-function last(n){var p=n.split(" ");return p[p.length-1]}
+function last(n){if(n==="Ulisses Braga Neto")return "Braga Neto";var p=n.split(" ");return p[p.length-1]}
 var cnt={};P.forEach(function(p){p.f.forEach(function(n){cnt[n]=(cnt[n]||0)+1})});
 var disp={"Ulisses Braga Neto":"Ulisses Braga Neto"};
 function drawIdx(){
