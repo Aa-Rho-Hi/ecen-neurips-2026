@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ECEN at NeurIPS 2026</title>
-<meta name="claude:search" content="A formal conference program of the 15 NeurIPS 2026 papers co-authored by Texas A&M Electrical and Computer Engineering faculty. Papers are grouped by presentation day and poster session, with authors, locations, and links to NeurIPS and OpenReview. Includes a faculty index that filters the program. Styled like a printed proceedings page.">
+<meta name="claude:search" content="A formal conference program of the 15 NeurIPS 2026 papers co-authored by Texas A&M Electrical and Computer Engineering faculty. Papers are grouped by presentation day and poster session, with authors, locations, and links to NeurIPS and OpenReview. Styled like a printed proceedings page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -47,14 +47,6 @@ h1{font:700 clamp(36px,6.4vw,64px)/1.05 "Source Serif 4",Georgia,serif;margin:0 
 
 <style>
 .page{max-width:900px;margin:0 auto;padding:0 24px 80px}
-.sec{font:600 13px "Source Sans 3",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--m);margin:48px 0 14px}
-.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 36px;margin:0;padding:0;list-style:none}
-.idx li{border-top:1px solid var(--rule);padding:9px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.idx button{all:unset;cursor:pointer;color:var(--m);text-decoration:underline;text-underline-offset:3px;font-size:17px}
-.idx button:focus-visible{outline:2px solid var(--m);outline-offset:2px}
-.idx button[aria-pressed="true"]{font-weight:700;text-decoration:none;border-bottom:2px solid var(--m)}
-.reset{font:15px "Source Sans 3",Arial,sans-serif;margin:12px 0 0;min-height:24px}
-.reset button{all:unset;cursor:pointer;color:var(--m);text-decoration:underline}
 .day{margin-top:56px}
 .day h2{font:700 30px/1.15 "Source Serif 4",Georgia,serif;margin:0;padding-bottom:10px;border-bottom:2px solid var(--ink)}
 .sess{font:600 13px "Source Sans 3",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:30px 0 4px;padding-top:2px}
@@ -73,13 +65,9 @@ h1{font:700 clamp(36px,6.4vw,64px)/1.05 "Source Serif 4",Georgia,serif;margin:0 
 .notes p{font-size:16px;color:#3a3532;max-width:42em}
 footer{max-width:900px;margin:0 auto;padding:0 24px 48px;font:14px "Source Sans 3",Arial,sans-serif;color:var(--mute)}
 @media (max-width:560px){body{font-size:17px}.paper{grid-template-columns:1fr;gap:4px}.num{font-size:26px}.fig{padding-right:18px;margin-right:18px}.fig b{font-size:32px}}
-@media print{.mast{background:none;color:#000}.idx button,.reset{display:none}a{color:#000}}
+@media print{.mast{background:none;color:#000}a{color:#000}}
 </style>
 <main class="page">
-  <h2 class="sec" id="faculty">Faculty index</h2>
-  <ul class="idx" id="idx"></ul>
-  <p class="reset" id="reset"></p>
-
   <div id="prog"></div>
 
 </main>
@@ -102,24 +90,11 @@ var P=[
 {d:"Friday, December 11",ss:"Atlanta · Poster Session 6",tm:"4:30 to 7:30 pm",loc:"Hall C1, #A814",t:"PertReason: A Knowledge-Grounded Benchmark and Framework for Cell-State-Conditioned Mechanistic Reasoning of Perturbation Effects",f:["Yang Shen"],a:"Dongkwan Kim, Yiming Gao, Yining Yang, **Yang Shen**",k:"Evaluations & Datasets track",o:"nDBq0FPB7Y",n:"139067"},
 {d:"Friday, December 11",ss:"Atlanta · Poster Session 6",tm:"4:30 to 7:30 pm",loc:"Hall C1, #A611",t:"RuleSmith: Multi-Agent LLMs for Automated Game Balancing",f:["Zhiwen Fan"],a:"Ziyao Zeng, Hao Wang, Chen Liu, Youheng Yao, Jingcheng Ni, Tianyu Liu, Xiatao Sun, Fengyu Yang, Chenyu You, Xiaofeng Liu, Daniel Rakita, Ronald R. Coifman, Yuval Kluger, **Zhiwen Fan**",k:"Main track",o:"GDFl7AUtqB",n:"154107"}
 ];
-var cur="";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function au(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"$1")}
-function last(n){if(n==="Ulisses Braga Neto")return "Braga Neto";var p=n.split(" ");return p[p.length-1]}
-var cnt={};P.forEach(function(p){p.f.forEach(function(n){cnt[n]=(cnt[n]||0)+1})});
-var disp={"Ulisses Braga Neto":"Ulisses Braga Neto"};
-function drawIdx(){
-  var h="";
-  Object.keys(cnt).sort(function(a,b){return last(a).localeCompare(last(b))}).forEach(function(n){
-    h+='<li><button type="button" data-n="'+esc(n)+'" aria-pressed="'+(cur===n)+'">'+esc(n)+'</button></li>';
-  });
-  document.getElementById("idx").innerHTML=h;
-  document.getElementById("reset").innerHTML=cur?'Showing papers by '+esc(cur)+'. <button type="button" id="all">Show all 15 papers</button>':'Select a name to show only that person’s papers.';
-}
 function drawProg(){
   var h="",day="",ses="";
   P.forEach(function(p,i){
-    if(cur&&p.f.indexOf(cur)<0)return;
     if(p.d!==day){if(day)h+='</section>';day=p.d;ses="";h+='<section class="day"><h2>'+esc(p.d)+'</h2>'}
     var sk=p.ss+p.tm;
     if(sk!==ses){ses=sk;h+='<div class="sess">'+esc(p.ss)+' · '+esc(p.tm)+'</div>'}
@@ -134,15 +109,7 @@ function drawProg(){
   if(day)h+='</section>';
   document.getElementById("prog").innerHTML=h;
 }
-function draw(){drawIdx();drawProg()}
-document.addEventListener("click",function(e){
-  var b=e.target.closest("button");if(!b)return;
-  if(b.id==="all"){cur=""}
-  else if(b.dataset&&b.dataset.n){cur=(cur===b.dataset.n)?"":b.dataset.n}
-  else return;
-  draw();
-});
-draw();
+drawProg();
 </script>
 </body>
 </html>
